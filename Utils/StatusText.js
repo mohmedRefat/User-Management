@@ -1,4 +1,3 @@
-
-export const SUCCESS= "sucess";
-export const FAIL ="fail";
-export  const ERROR ="error"
+export const SUCCESS = "success";
+export const FAIL = "fail";
+export const ERROR = "error";

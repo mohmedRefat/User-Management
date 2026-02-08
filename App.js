@@ -1,40 +1,28 @@
 import express from "express";
 import { SUCCESS, FAIL, ERROR } from "./Utils/StatusText.js";
 import "dotenv/config";
-
-let users = [
+import { router } from "./Routes/ auth.routes.js";
+export let users = [
   {
     id: 1,
-    name: "Ahmed",
-    age: 25,
+    username: "Hamza",
+    age: 22,
+    email: "admin@example.com",
+    password: "$2a$10$N9qo8uLOickgx2ZMRZoMyeCjLd7iJbR5JqK8q6nX8QrQrHl0Y9X9G", // password: admin123,
     role: "user",
+    createdAt: new Date("2024-01-01"),
   },
   {
     id: 2,
-    name: "Sara",
-    age: 30,
+    username: "Ali",
+    age: 24,
+    email: "user@example.com",
+    password: "$2a$10$N9qo8uLOickgx2ZMRZoMyeCjLd7iJbR5JqK8q6nX8QrQrHl0Y9X9G", // password: user123,
+
     role: "admin",
-  },
-  {
-    id: 3,
-    name: "Mohamed",
-    age: 28,
-    role: "user",
-  },
-  {
-    id: 4,
-    name: "Fatima",
-    age: 35,
-    role: "admin",
-  },
-  {
-    id: 5,
-    name: "Ali",
-    age: 22,
-    role: "user",
+    createdAt: new Date("2024-01-02"),
   },
 ];
-
 const App = express();
 App.use(express.json());
 
@@ -48,18 +36,18 @@ App.get("/api/users", (req, res) => {
 });
 
 App.post("/api/users", (req, res) => {
-  const { name, role, age } = req.body;
+  const { username, email, password, role, age } = req.body;
 
-  if (!name || !role || !age) {
+  if (!username || !role || !age || !email || !password) {
     return res.status(400).json({
       status: FAIL,
-      message: "name, age and role are required",
+      message: "Some required data is missing",
     });
   }
 
   let NewUser = {
     id: users.length > 0 ? users[users.length - 1].id + 1 : 1,
-    name,
+    username,
     age,
     role,
   };
@@ -73,6 +61,8 @@ App.post("/api/users", (req, res) => {
     },
   });
 });
+
+App.use("/api/auth", router);
 
 App.listen(`${process.env.PORT}`, () => {
   console.log(`the server is running on port ${process.env.PORT}`);
